@@ -44,12 +44,11 @@ src/conteo.py        validación empírica contando llamadas y celdas
 src/experimentos.py  mediciones de tiempo de CPU y memoria máxima
 src/graficas.py      tablas en Markdown y gráficas PNG
 resultados/          CSV, tablas y gráficas generadas
-memoria/             memoria en PDF
 ```
 
 ## Metodología resumida
 
 - Cadenas aleatorias sobre el alfabeto {A, C, G, T}, semilla fija 2026, así los resultados se pueden repetir.
-- Tiempo: `time.process_time()`, mediana de 3 ejecuciones.
+- Tiempo: time.process_time(), mediana de 3 medidas. Los casos rápidos se repiten hasta sumar 0,2 s y se divide entre las vueltas, porque en Windows el reloj avanza de 15,6 en 15,6 ms..
 - Memoria: pico de `tracemalloc` en una ejecución aparte.
 - La versión A tiene un límite de 60 s por ejecución.
